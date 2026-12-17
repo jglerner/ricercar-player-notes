@@ -4,7 +4,7 @@
 
 | Item | Value |
 |------|-------|
-| Player | ricercar 0.10.0-1 |
+| Player | ricercar 0.11.0-1 |
 | Plugin | Qobuz (unofficial), `ricercar-qconnect` 0.2.1 by anon7627 |
 | Subscription | Qobuz Studio Duo (hi-res up to 24/192) |
 | DAC | FiiO K11 R2R (`hw:2,0`), or HiFiMAN EF499 (`hw:5,0`) |
@@ -116,10 +116,11 @@ the ID3v2 reader was not enabled, so the probe scanned the tag byte by
 byte and gave up after 1 MiB; the fix enables Symphonia's `id3v2`
 feature. This matches the cause found above.
 
-Status here: 0.10.0-1 was installed when this was written; the upgrade to
-0.11.0 and a test with the "O som da orquestra" files are still to be
-done. Upgrade with **Settings → About → Update now**, or by hand (amd64
-package, not arm64):
+Status here: **confirmed.** Upgraded from 0.10.0-1 to 0.11.0-1
+(`dpkg-query -W -f='${Version}\n' ricercar` prints `0.11.0-1`), and the
+Overture from "O som da orquestra", which failed on 0.10.0 with a 3000×3000
+cover in its tag, now plays. Upgrade with **Settings → About → Update
+now**, or by hand (amd64 package, not arm64):
 
 ```sh
 dpkg-deb -f ricercar_0.11.0-1_amd64.deb Architecture   # must print amd64
@@ -243,7 +244,3 @@ plugin.
 - Try the web player (play.qobuz.com) as the Connect controller.
 - Optionally make WirePlumber ignore the EF499 so only ricercar can use it.
 - Replace the TOMATE soundbar with better speakers (planned upgrade).
-- Upgrade to ricercar 0.11.0, test the large-cover MP3s, then record the
-  installed version here and in the README
-  ([#5](https://github.com/ricercar-player/ricercar/issues/5) is fixed in
-  that release).
