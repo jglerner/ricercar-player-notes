@@ -103,12 +103,31 @@ Two things together:
 
 - Local music is played in **VLC**. `~/Music` was removed from ricercar's
   library, so everything in ricercar is now Qobuz or Spotify.
-- The decoder limit is reported to the ricercar developers:
+- The decoder limit was reported to the ricercar developers:
   [ricercar-player/ricercar#5](https://github.com/ricercar-player/ricercar/issues/5)
-  (opened 2026-10-24).
+  (opened 2026-10-24). The author acknowledged it.
 
-If local MP3s are ever wanted in ricercar again, shrinking the embedded
-cover fixes them without touching the audio:
+### Fixed upstream in 0.11.0
+
+ricercar **0.11.0** (released 2026-11-23) fixes it. Its release notes list
+"MP3s with a large embedded cover (an ID3v2 tag over 1 MB) failed with
+'no suitable format reader found'". In the source, commit `c0d6417` says
+the ID3v2 reader was not enabled, so the probe scanned the tag byte by
+byte and gave up after 1 MiB; the fix enables Symphonia's `id3v2`
+feature. This matches the cause found above.
+
+Status here: 0.10.0-1 was installed when this was written; the upgrade to
+0.11.0 and a test with the "O som da orquestra" files are still to be
+done. Upgrade with **Settings → About → Update now**, or by hand (amd64
+package, not arm64):
+
+```sh
+dpkg-deb -f ricercar_0.11.0-1_amd64.deb Architecture   # must print amd64
+sudo apt install ./ricercar_0.11.0-1_amd64.deb
+```
+
+On 0.10.x, or with any other player that has the same limit, shrinking
+the embedded cover fixes such files without touching the audio:
 
 ```sh
 ffmpeg -i in.mp3 -map 0:a -map 0:v:0 -c:a copy \
@@ -224,5 +243,7 @@ plugin.
 - Try the web player (play.qobuz.com) as the Connect controller.
 - Optionally make WirePlumber ignore the EF499 so only ricercar can use it.
 - Replace the TOMATE soundbar with better speakers (planned upgrade).
-- Follow [ricercar-player/ricercar#5](https://github.com/ricercar-player/ricercar/issues/5)
-  (large ID3v2 tags); update this note when it is fixed.
+- Upgrade to ricercar 0.11.0, test the large-cover MP3s, then record the
+  installed version here and in the README
+  ([#5](https://github.com/ricercar-player/ricercar/issues/5) is fixed in
+  that release).

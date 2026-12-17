@@ -18,7 +18,7 @@ causes and their fixes.
 |------|-------|
 | OS | Debian GNU/Linux 13 (trixie), amd64 |
 | Sound server | PipeWire + WirePlumber |
-| Player | ricercar 0.10.0-1 (`.deb` package) |
+| Player | ricercar 0.10.0-1 (`.deb` package); 0.11.0 is out, upgrade pending (TN-004) |
 | DAC 1 | FiiO K11 R2R (USB) |
 | DAC 2 | HiFiMAN EF499 (USB) |
 | Headphones | Sennheiser HD 650 (EF499), Audio-Technica ATH-R50x (K11) |
